@@ -1,6 +1,4 @@
-# SDM Best Practices
-
-## Sources
+# Sources
 
 Guisan, Antoine, Wilfried Thuiller, and Niklaus E. Zimmermann. Habitat Suitability and Distribution Models: With Applications in R. Cambridge University Press, 2017.
 
@@ -250,7 +248,7 @@ possible via the options `beta_lqp`, `beta_threshold` etc. (Phillips 2017),
 although @radosavljevic.anderson_2014 suggest experiments to explore this
 should be done. 
 
-## Output type
+# Output type
 
 Raw: values are Relative Occurrence Rate (ROR), which will sum to 1 over
 the extent of the study.
@@ -265,9 +263,9 @@ same species in the same extent. Note that the raw values will change for
 different extents, even for identical models, so they can't be compared
 across projections without additional post-processing.
 
-## Evaluation
+# Evaluation
 
-### AUC
+## AUC
 
 AUC assesses the success of the model in correctly ranking a random
 background point and a random presence point; that is, it should predict
@@ -296,7 +294,7 @@ reflects the degree to which the model is over-fit on the training data. In
 other words, the extent to which the model is fit to noise in the data, or
 environmental bias, if geographic masking is used in the k-fold partitions. 
 
-### Boyce
+## Boyce
 
 @hirzel.etal_2006 evaluated a variety of sdm evaluation measures; on data
 sets with more than 50 presences, most evaluators had > 0.70 correlation
@@ -304,7 +302,7 @@ with each other. Which is a little reassuring I suppose? They used AUC on
 presence/absence data as the 'gold standard', and found that the continuous
 Boyce index (which uses presence-only data) performed best.
 
-### Thresholds
+## Thresholds
 
 @radosavljevic.anderson_2014 Threshold-dependent evaluation requires
 identifying a threshold in values predicted by the model to generate a
@@ -330,7 +328,7 @@ ability). When more than one regularization multiplier fulfilled these
 criteria equally well, we chose the lowest one, to promote discriminatory
 ability (and hence, counter any tendency towards underfitting)."
 
-### Cross-validation
+## Cross-validation
 
 @radosavljevic.anderson_2014 evaluated cross-validation using random k-fold
 partitions, geographical structuring, and geographic masking of partitions.
@@ -356,7 +354,7 @@ implemented it looks like they only allow for 2-fold and 4-fold
 cross-validation. I'm not sure there's any reason not to use checkerboards
 to do 9- or 16- fold cross validation?
 
-## TO DO
+# TO DO
 
 - Clamping
 - Ensembles
