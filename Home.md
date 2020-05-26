@@ -65,9 +65,30 @@ provided by Hijmans et al. 2017. It doesn't account for the possibility
 that local density may be an accurate reflection of the niche requirements
 of a species, as Lee-Yaw's approach does. 
 
+Grid-sampline:
+```{r grid sampling}
+r <- raster(trich) # create an empty raster
+##  set the resolution:
+res(r) <- res(env) # to match the environmental layers
+## res(r) <- 1/60 # to set to one minute, ca 2km square
+## res(r) <- 2 * res(env) # double the environmental layer
+r <- extend(r, extent(r) + 1) # extend it outwards one cell to avoid edges 
+trichsel <- gridSample(trich, r, n = 1) # sample one point per cell
+```
+
 @aiello-lammens.etal_2015 provides an alternative approach based on
 imposing a minimum permissible nearest-neighbour distance, and then finding
 the set that retains the most samples through repeated random samples.
+
+Thinning by Nearest-Neighbour:
+```{r Thinning by Nearest-Neighbour}
+## thin.par sets minimum distance in km
+trichthin <- thin(data.frame(LAT = coordinates(trich)[, "Y"],
+                             LONG = coordinates(trich)[, "X"],
+                             SPEC = rep("tplan", nrow(trich))),
+                  thin.par = 2, reps = 1, write.files = FALSE,
+                  locs.thinned.list.return = TRUE) 
+```
 
 @radosavljevic.anderson_2014 show that unfiltered/unthinned data produces
 elevated assessment of model performance, as a consequence of over-fitting
