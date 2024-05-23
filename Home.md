@@ -1,3 +1,11 @@
+# This page is abandoned!
+
+I'll keep it around as some people are linking to it. To find my latest, occasionally updated, notes on SDMs, please look here:
+
+https://plantarum.ca/notebooks/maxent/ 
+
+You might also find some of the other posts on that site useful.
+
 # Sources
 Guisan, Antoine, Wilfried Thuiller, and Niklaus E. Zimmermann. Habitat Suitability and Distribution Models: With Applications in R. Cambridge University Press, 2017.
 
